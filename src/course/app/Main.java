@@ -2,29 +2,31 @@ package course.app;
 
 import course.model.TestCase;
 import course.model.TestStatus;
-import course.printer.DetailedPrinter;
-import course.printer.ResultPrinter;
-import course.printer.ShortPrinter;
 
 public class Main {
     public static void main(String[] args) {
         TestCase[] testCases = {
                 new TestCase("Login Test", TestStatus.PASSED),
+                new TestCase("Search Test", TestStatus.PASSED),
                 new TestCase("Payment Test", TestStatus.FAILED),
+                new TestCase("Checkout Test", TestStatus.FAILED),
                 new TestCase("Logout Test", TestStatus.SKIPPED)
         };
 
-        ResultPrinter[] printers = {
-                new DetailedPrinter(),
-                new ShortPrinter()
-        };
+        int passed = 0;
+        int failed = 0;
+        int skipped = 0;
+        int notRun = 0;
 
-        for (ResultPrinter printer : printers) {
-            System.out.println("--- " + printer.getClass().getSimpleName() + " ---");
-            for (TestCase tc : testCases) {
-                System.out.println(printer.format(tc));
+        for (TestCase tc : testCases) {
+            switch (tc.getStatus()) {
+                case PASSED -> passed++;
+                case FAILED -> failed++;
+                case SKIPPED -> skipped++;
+                case NOT_RUN -> notRun++;
             }
-            System.out.println();
         }
+
+        System.out.println("Passed: " + passed + ", Failed: " + failed + ", Skipped: " + skipped + ", Not run: " + notRun);
     }
 }
