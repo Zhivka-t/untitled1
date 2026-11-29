@@ -1,3 +1,5 @@
+package Block6;
+
 public class TestCase {
     // Static поле: споделено между всички обекти (брои създадените тест кейсове)
     private static int totalTestCases = 0;

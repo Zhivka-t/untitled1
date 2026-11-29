@@ -1,4 +1,4 @@
-public class LNum {
+public class LargestNum {
     public static void main(String[] args) {
         int a = 7;
         int b = 14;

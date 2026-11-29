@@ -1,3 +1,5 @@
+package Block6;
+
 public class Main {
     public static void main(String[] args) {
         TestCase test1 = new TestCase(1, "Login test");
