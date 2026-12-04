@@ -17,13 +17,8 @@ public class TestCase {
         return status;
     }
 
-    public void setStatus(TestStatus status) {
-        this.status = status;
-    }
-
     @Override
     public String toString() {
         return name + " [" + status + "]";
     }
 }
-
